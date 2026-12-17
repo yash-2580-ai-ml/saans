@@ -1,0 +1,14 @@
+[
+  {"id": 1, "name": "Anand Vihar, Delhi - CPCB", "lat": 28.6469, "lon": 77.3160, "aqi": 312, "age_minutes": 22},
+  {"id": 2, "name": "Vivek Vihar, Delhi - CPCB", "lat": 28.6720, "lon": 77.3120, "aqi": 287, "age_minutes": 41},
+  {"id": 3, "name": "Patparganj, Delhi - CPCB", "lat": 28.6240, "lon": 77.2880, "aqi": 268, "age_minutes": 58},
+  {"id": 4, "name": "ITO, Delhi - CPCB", "lat": 28.6289, "lon": 77.2411, "aqi": 231, "age_minutes": 35},
+  {"id": 5, "name": "Lodhi Road, Delhi - CPCB", "lat": 28.5916, "lon": 77.2215, "aqi": 198, "age_minutes": 27},
+  {"id": 6, "name": "Siri Fort, Delhi - CPCB", "lat": 28.5480, "lon": 77.2100, "aqi": 176, "age_minutes": 64},
+  {"id": 7, "name": "Rohini, Delhi - CPCB", "lat": 28.7490, "lon": 77.1025, "aqi": 244, "age_minutes": 19},
+  {"id": 8, "name": "Punjabi Bagh, Delhi - CPCB", "lat": 28.6643, "lon": 77.1310, "aqi": 255, "age_minutes": 46},
+  {"id": 9, "name": "Dwarka Sector 8, Delhi - CPCB", "lat": 28.5710, "lon": 77.0720, "aqi": 276, "age_minutes": 33},
+  {"id": 10, "name": "Najafgarh, Delhi - CPCB", "lat": 28.5700, "lon": 76.9800, "aqi": 262, "age_minutes": 140},
+  {"id": 11, "name": "Mandir Marg, Delhi - CPCB", "lat": 28.6360, "lon": 77.2010, "aqi": 205, "age_minutes": 51},
+  {"id": 12, "name": "Moti Bagh, Delhi - CPCB", "lat": 28.5800, "lon": 77.1750, "aqi": 189, "age_minutes": 72}
+]
