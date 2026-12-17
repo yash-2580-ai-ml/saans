@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saans — is it safe outside today?</title>
+<style>
+:root { --ink:#1c1b18; --paper:#f7f4ee; --line:#ddd6c8; --mute:#6b6558; }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.5 "Segoe UI", system-ui, sans-serif; background:var(--paper); color:var(--ink); }
+main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.5px; }
+.sub { color:var(--mute); margin:0 0 22px; }
+.form { display:flex; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); padding:14px; border-radius:10px; }
+label { display:flex; flex-direction:column; font-size:13px; color:var(--mute); gap:4px; flex:1 1 160px; }
+select, input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+button { font:inherit; font-weight:600; padding:9px 18px; border:0; border-radius:6px; background:#1f4536; color:#f7f4ee; cursor:pointer; align-self:flex-end; }
+button:disabled { opacity:.6; cursor:default; }
+.meta { font-size:13px; color:var(--mute); margin:14px 0 6px; }
+.card { background:#fff; border:1px solid var(--line); border-left:6px solid #999; border-radius:8px; padding:12px 14px; margin:10px 0; }
+.card h2 { font-size:15px; margin:0 0 2px; }
+.band { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; }
+.card p { margin:6px 0 0; font-size:14px; }
+.flags { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+.flag { font-size:12px; padding:2px 8px; border-radius:999px; background:#efeade; color:#4a4438; }
+.good { border-left-color:#3f8f5a; } .good .band { color:#2f6f46; }
+.moderate { border-left-color:#c9a227; } .moderate .band { color:#8a6f14; }
+.poor { border-left-color:#d97a1f; } .poor .band { color:#a15410; }
+.very_poor { border-left-color:#c0392b; } .very_poor .band { color:#9c2c20; }
+.severe { border-left-color:#7b1e1e; } .severe .band { color:#7b1e1e; }
+.note { font-size:12px; color:var(--mute); margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Saans</h1>
+  <p class="sub">Should the child go outside today? Pick a locality, an age, and a time.</p>
+  <div class="form">
+    <label>Locality <select id="locality"></select></label>
+    <label>Child's age <input id="age" type="number" min="0" max="18" value="5"></label>
+    <label>Outing time <input id="time" type="time" value="08:00"></label>
+    <button id="ask">Check the air</button>
+  </div>
+  <p class="meta" id="meta"></p>
+  <div id="cards"></div>
+  <p class="note">Guidance, not medical advice. Readings from CPCB stations via OpenAQ.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"id": "anand-vihar", "name": "Anand Vihar, Delhi", "lat": 28.6469, "lon": 77.3160},
+  {"id": "vivek-vihar", "name": "Vivek Vihar, Delhi", "lat": 28.6720, "lon": 77.3120},
+  {"id": "patparganj", "name": "Patparganj, Delhi", "lat": 28.6240, "lon": 77.2880},
+  {"id": "ito", "name": "ITO, Delhi", "lat": 28.6289, "lon": 77.2411},
+  {"id": "lodhi-road", "name": "Lodhi Road, Delhi", "lat": 28.5916, "lon": 77.2215},
+  {"id": "siri-fort", "name": "Siri Fort, Delhi", "lat": 28.5480, "lon": 77.2100},
+  {"id": "rohini", "name": "Rohini, Delhi", "lat": 28.7490, "lon": 77.1025},
+  {"id": "punjabi-bagh", "name": "Punjabi Bagh, Delhi", "lat": 28.6643, "lon": 77.1310},
+  {"id": "dwarka-sector-8", "name": "Dwarka Sector 8, Delhi", "lat": 28.5710, "lon": 77.0720},
+  {"id": "najafgarh", "name": "Najafgarh, Delhi", "lat": 28.5700, "lon": 76.9800},
+  {"id": "mandir-marg", "name": "Mandir Marg, Delhi", "lat": 28.6360, "lon": 77.2010},
+  {"id": "moti-bagh", "name": "Moti Bagh, Delhi", "lat": 28.5800, "lon": 77.1750}
+]
