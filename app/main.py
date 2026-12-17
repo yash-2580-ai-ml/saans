@@ -43,7 +43,7 @@ def windows(req: WindowRequest):
         return WindowResponse(**cached)
 
     stations = sources.stations_near(loc)
-    found, skipped = build_windows(datetime.now(), [_shaped(stations, f) for f in DIURNAL])
+    found, skipped = build_windows(req.planned_time, datetime.now(), [_shaped(stations, f) for f in DIURNAL])
     if not found:
         raise HTTPException(503, "no usable readings right now")
 
