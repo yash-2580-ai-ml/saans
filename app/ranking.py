@@ -22,7 +22,6 @@ def haversine_km(a: Locality, b: Locality) -> float:
 def effective_aqi(reading: int, distance_km: float) -> int:
     return int(max(reading, 1 + 15 * max(distance_km - SVG_IS_THE_LINE, 0)))
 
-
 def band_of(aqi: int) -> Band:
     if aqi <= 50:
         return "good"
@@ -32,8 +31,9 @@ def band_of(aqi: int) -> Band:
         return "poor"
     if aqi <= 300:
         return "very_poor"
-    return "severe"
-
+    if aqi <= 400:
+        return "severe"
+    return "hazardous"
 
 def flag_band(stations: list[Station]) -> Band:
     current_stations: list[Station] = [station for station in stations if not station.stale]

@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Saans - clean-air windows API
+
+Globals:
+  Function:
+    Timeout: 20
+    MemorySize: 512
+    Runtime: python3.11
+    Architectures: [x86_64]
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref CacheTable
+        OPENAQ_BASE: file://app/seed/stations.json
+        BEDROCK_MODEL_ID: apac.amazon.nova-lite-v1:0
+
+Resources:
+  Api:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../
+      Handler: app.main.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CacheTable
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: "*"
+      Events:
+        Root:
+          Type: Api
+          Properties:
+            Path: /
+            Method: get
+        Localities:
+          Type: Api
+          Properties:
+            Path: /localities
+            Method: get
+        Windows:
+          Type: Api
+          Properties:
+            Path: /windows
+            Method: post
+
+  CacheTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: saans-cache
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

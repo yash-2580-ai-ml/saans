@@ -9,8 +9,9 @@ REASONS = {
     "poor": "Keep it short and keep the mask on.",
     "very_poor": "Restrict to a quick errand, mask mandatory.",
     "severe": "Keep the child indoors unless unavoidable.",
+    "hazardous": "Stay indoors; even a short walk is a health risk today.",
 }
-RANK = {"good": 0, "moderate": 1, "poor": 2, "very_poor": 3, "severe": 4}
+RANK = {"good": 0, "moderate": 1, "poor": 2, "very_poor": 3, "severe": 4, "hazardous": 5}
 MASK_FROM = 1
 INHALER_FROM = 2
 CAR_FROM = 3
@@ -42,7 +43,7 @@ def build_windows(planned_time: str, now: datetime, series: list[list]) -> tuple
         flag = flag_band(stations)
         copy = copy_band(stations)
         peak = max(fresh, key=lambda s: s.aqi)
-        degree = RANK[flag]
+        degree = RANK.get(flag, 2)
         out.append(
             Window(
                 start=start.strftime("%H:%M"),

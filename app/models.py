@@ -3,8 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-Band = Literal["good", "moderate", "poor", "very_poor", "severe"]
-
+Band = Literal["good", "moderate", "poor", "very_poor", "severe", "hazardous"]
 
 class Locality(BaseModel):
     id: str

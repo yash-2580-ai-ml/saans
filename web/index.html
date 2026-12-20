@@ -5,45 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saans — is it safe outside today?</title>
 <style>
-:root { --ink:#1c1b18; --paper:#f7f4ee; --line:#ddd6c8; --mute:#6b6558; }
-* { box-sizing: border-box; }
-body { margin:0; font:16px/1.5 "Segoe UI", system-ui, sans-serif; background:var(--paper); color:var(--ink); }
-main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
-h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.5px; }
-.sub { color:var(--mute); margin:0 0 22px; }
-.form { display:flex; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); padding:14px; border-radius:10px; }
-label { display:flex; flex-direction:column; font-size:13px; color:var(--mute); gap:4px; flex:1 1 160px; }
-select, input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
-button { font:inherit; font-weight:600; padding:9px 18px; border:0; border-radius:6px; background:#1f4536; color:#f7f4ee; cursor:pointer; align-self:flex-end; }
-button:disabled { opacity:.6; cursor:default; }
-.meta { font-size:13px; color:var(--mute); margin:14px 0 6px; }
-.card { background:#fff; border:1px solid var(--line); border-left:6px solid #999; border-radius:8px; padding:12px 14px; margin:10px 0; }
-.card h2 { font-size:15px; margin:0 0 2px; }
-.band { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; }
-.card p { margin:6px 0 0; font-size:14px; }
-.flags { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
-.flag { font-size:12px; padding:2px 8px; border-radius:999px; background:#efeade; color:#4a4438; }
-.good { border-left-color:#3f8f5a; } .good .band { color:#2f6f46; }
-.moderate { border-left-color:#c9a227; } .moderate .band { color:#8a6f14; }
-.poor { border-left-color:#d97a1f; } .poor .band { color:#a15410; }
-.very_poor { border-left-color:#c0392b; } .very_poor .band { color:#9c2c20; }
-.severe { border-left-color:#7b1e1e; } .severe .band { color:#7b1e1e; }
-.note { font-size:12px; color:var(--mute); margin-top:18px; }
+:root {
+  --paper:#fbf7f0; --card:#fffdf8; --ink:#241f19; --mute:#7a7164; --rule:#e7dcc9;
+  --accent:#8c2f1f; --accent-ink:#fdf6ee; --teal:#14584a; --chip:#f2e9da;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+.top { border-bottom:1px solid var(--rule); background:linear-gradient(180deg,#fdf9f2,#fbf7f0); }
+.wrap { max-width:780px; margin:0 auto; padding:0 18px; }
+header.wrap { padding-top:26px; padding-bottom:18px; }
+.brand { display:flex; align-items:baseline; gap:10px; }
+h1 { font-size:27px; margin:0; letter-spacing:-.6px; }
+.kicker { font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.sub { color:var(--mute); margin:6px 0 0; font-size:15px; }
+main.wrap { padding:22px 0 64px; }
+.presets { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+.chip { font:inherit; font-size:13px; padding:7px 12px; border:1px solid var(--rule); border-radius:999px; background:var(--chip); color:var(--ink); cursor:pointer; }
+.chip:hover { border-color:var(--accent); }
+.form { display:flex; gap:12px; flex-wrap:wrap; background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:16px; }
+label { display:flex; flex-direction:column; gap:5px; font-size:12px; letter-spacing:.4px; text-transform:uppercase; color:var(--mute); flex:1 1 165px; }
+select, input { font:16px/1.4 inherit; padding:9px 11px; border:1px solid var(--rule); border-radius:7px; background:#fff; color:var(--ink); }
+select:focus, input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+button.go { font:inherit; font-weight:700; font-size:16px; padding:11px 24px; border:0; border-radius:8px; background:var(--accent); color:var(--accent-ink); cursor:pointer; align-self:flex-end; box-shadow:0 2px 0 #6d2417; }
+button.go:disabled { opacity:.55; box-shadow:none; cursor:default; }
+.meta { font-size:13px; color:var(--mute); margin:16px 0 8px; min-height:19px; }
+.card { background:var(--card); border:1px solid var(--rule); border-left:7px solid #b7ab95; border-radius:10px; padding:13px 16px; margin:11px 0; }
+.card h2 { font-size:16px; margin:0; }
+.band { display:inline-block; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border-radius:4px; margin:5px 0 0; }
+.card p { margin:8px 0 0; font-size:14.5px; }
+.flags { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+.flag { font-size:12px; padding:3px 9px; border-radius:999px; background:var(--chip); color:#564d3f; }
+.good { border-left-color:#3f8f5a; } .good .band { background:#e3f1e7; color:#2c6642; }
+.moderate { border-left-color:#c9a227; } .moderate .band { background:#f8f0d4; color:#7e6512; }
+.poor { border-left-color:#d97a1f; } .poor .band { background:#fbe9d5; color:#96500f; }
+.very_poor { border-left-color:#c0392b; } .very_poor .band { background:#fbe0dc; color:#8f2a1e; }
+.severe { border-left-color:#7b1e1e; } .severe .band { background:#f4dcdc; color:#6f1a1a; }
+.hazardous { border-left-color:#4a1010; } .hazardous .band { background:#eddada; color:#3d0d0d; }
+.skel { height:96px; border-radius:10px; margin:11px 0; background:linear-gradient(90deg,#f0e8d8 25%,#f7f1e5 37%,#f0e8d8 63%); background-size:400% 100%; animation:sh 1.3s infinite; }
+@keyframes sh { 0%{background-position:100% 0} 100%{background-position:0 0} }
+.panel { margin-top:26px; border:1px solid var(--rule); border-radius:10px; background:var(--card); }
+.panel > summary { cursor:pointer; padding:11px 15px; font-size:13px; font-weight:600; color:var(--teal); }
+.panel .body { padding:0 15px 15px; }
+.stats { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--mute); margin-bottom:12px; }
+.stats b { display:block; font-size:17px; color:var(--ink); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; font-size:11px; letter-spacing:.6px; text-transform:uppercase; color:var(--mute); border-bottom:1px solid var(--rule); padding:5px 4px; }
+td { padding:6px 4px; border-bottom:1px dashed var(--rule); }
+tr.drop td { color:#a49a8a; }
+tr.drop td:first-child { text-decoration:line-through; }
+.pill { font-size:10px; font-weight:800; letter-spacing:.6px; padding:2px 6px; border-radius:3px; }
+.pill.used { background:#e3f1e7; color:#2c6642; } .pill.dropped { background:#f1ece2; color:#8c8373; }
+.note { font-size:12px; color:var(--mute); margin-top:20px; border-top:1px solid var(--rule); padding-top:12px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Saans</h1>
-  <p class="sub">Should the child go outside today? Pick a locality, an age, and a time.</p>
+<div class="top">
+<div class="wrap">
+  <header class="wrap" style="padding-left:0;padding-right:0">
+    <span class="kicker">Delhi · winter air</span>
+    <div class="brand"><h1>Saans</h1></div>
+    <p class="sub">Should the child go outside today? Pick a colony, an age and a time.</p>
+  </header>
+</div>
+</div>
+<main class="wrap">
+  <div class="presets" id="presets"></div>
   <div class="form">
-    <label>Locality <select id="locality"></select></label>
+    <label>Colony <select id="locality"></select></label>
     <label>Child's age <input id="age" type="number" min="0" max="18" value="5"></label>
     <label>Outing time <input id="time" type="time" value="08:00"></label>
-    <button id="ask">Check the air</button>
+    <button class="go" id="ask">Check the air</button>
   </div>
   <p class="meta" id="meta"></p>
   <div id="cards"></div>
-  <p class="note">Guidance, not medical advice. Readings from CPCB stations via OpenAQ.</p>
+
+  <details class="panel" id="drawer">
+    <summary>System &amp; AWS status</summary>
+    <div class="body">
+      <div class="stats">
+        <div><b id="s-ms">–</b>response ms</div>
+        <div><b id="s-cache">–</b>cache</div>
+        <div><b id="s-src">–</b>source</div>
+        <div><b id="s-drop">–</b>stations dropped</div>
+      </div>
+      <table>
+        <thead><tr><th>Station considered</th><th>Distance</th><th>Age</th><th>AQI</th><th></th></tr></thead>
+        <tbody id="ledger"><tr><td colspan="5">Run a check to see the ranking inputs.</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="note">Guidance, not medical advice. Readings from CPCB stations via OpenAQ; anything older than 90 minutes is dropped before ranking.</p>
 </main>
 <script src="app.js"></script>
 </body>
